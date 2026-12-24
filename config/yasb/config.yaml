@@ -276,7 +276,9 @@ widgets:
         # Prints the label the resident island_popup.ps1 keeps current. ~60 ms of CPU
         # per poll, versus ~750 ms for the old cmd -> powershell island_app.ps1 run.
         # use_shell off: no cmd.exe in between.
-        run_cmd: "__USERPROFILE__\\.config\\yasb\\island_toggle.exe --label"
+        # island_label.exe = console build of island_toggle.cs, for polls only. The
+        # windowed build made Windows show the busy (app-starting) pointer every 2 s.
+        run_cmd: "__USERPROFILE__\\.config\\yasb\\island_label.exe --label"
         run_interval: 2000
         return_format: "string"
         hide_empty: false
@@ -343,7 +345,7 @@ widgets:
       tooltip: true
       tooltip_label: "{data[tooltip]}"
       exec_options:
-        run_cmd: "__USERPROFILE__\\.config\\yasb\\island_toggle.exe --print claude"
+        run_cmd: "__USERPROFILE__\\.config\\yasb\\island_label.exe --print claude"
         run_interval: 30000
         return_format: "json"
         hide_empty: false
@@ -399,7 +401,7 @@ widgets:
       tooltip: true
       tooltip_label: "{data[tooltip]}"
       exec_options:
-        run_cmd: "__USERPROFILE__\\.config\\yasb\\island_toggle.exe --print codex"
+        run_cmd: "__USERPROFILE__\\.config\\yasb\\island_label.exe --print codex"
         run_interval: 30000
         return_format: "json"
         hide_empty: false

@@ -9,7 +9,7 @@
   "border_width": 2,
   "border_offset": -1,
   "border_colours": {
-    "single": "#FC3D21",
+    "single": "#D71921",
     "stack": "#7A9E7A",
     "monocle": "#D4A04A",
     "unfocused": "#2a2a2c"
@@ -32,26 +32,130 @@
   "monitors": [
     {
       "workspaces": [
-        { "name": "1", "layout": "Scrolling", "layout_options": { "scrolling": { "columns": 1 } } },
-        { "name": "2", "layout": "Scrolling", "layout_options": { "scrolling": { "columns": 1 } } },
-        { "name": "3", "layout": "Scrolling", "layout_options": { "scrolling": { "columns": 1 } } },
-        { "name": "4", "layout": "Scrolling", "layout_options": { "scrolling": { "columns": 1 } } },
-        { "name": "5", "layout": "Scrolling", "layout_options": { "scrolling": { "columns": 1 } } },
-        { "name": "6", "layout": "Scrolling", "layout_options": { "scrolling": { "columns": 1 } } },
-        { "name": "7", "layout": "Scrolling", "layout_options": { "scrolling": { "columns": 1 } } },
-        { "name": "8", "layout": "Scrolling", "layout_options": { "scrolling": { "columns": 1 } } },
-        { "name": "9", "layout": "Scrolling", "layout_options": { "scrolling": { "columns": 1 } } }
+        {
+          "name": "1",
+          "layout": "Scrolling",
+          "layout_options": {
+            "scrolling": {
+              "columns": 1
+            }
+          }
+        },
+        {
+          "name": "2",
+          "layout": "Scrolling",
+          "layout_options": {
+            "scrolling": {
+              "columns": 1
+            }
+          }
+        },
+        {
+          "name": "3",
+          "layout": "Scrolling",
+          "layout_options": {
+            "scrolling": {
+              "columns": 1
+            }
+          }
+        },
+        {
+          "name": "4",
+          "layout": "Scrolling",
+          "layout_options": {
+            "scrolling": {
+              "columns": 1
+            }
+          }
+        },
+        {
+          "name": "5",
+          "layout": "Scrolling",
+          "layout_options": {
+            "scrolling": {
+              "columns": 1
+            }
+          }
+        },
+        {
+          "name": "6",
+          "layout": "Scrolling",
+          "layout_options": {
+            "scrolling": {
+              "columns": 1
+            }
+          }
+        },
+        {
+          "name": "7",
+          "layout": "Scrolling",
+          "layout_options": {
+            "scrolling": {
+              "columns": 1
+            }
+          }
+        },
+        {
+          "name": "8",
+          "layout": "Scrolling",
+          "layout_options": {
+            "scrolling": {
+              "columns": 1
+            }
+          }
+        },
+        {
+          "name": "9",
+          "layout": "Scrolling",
+          "layout_options": {
+            "scrolling": {
+              "columns": 1
+            }
+          }
+        }
       ]
     }
   ],
   "ignore_rules": [
-    { "kind": "Exe", "id": "Taskmgr.exe", "matching_strategy": "Equals" },
-    { "kind": "Exe", "id": "YASB.exe", "matching_strategy": "Equals" },
-    { "kind": "Exe", "id": "komorebi-bar.exe", "matching_strategy": "Equals" },
-    { "kind": "Title", "id": "Picture-in-Picture", "matching_strategy": "Equals" },
-    { "kind": "Exe", "id": "explorer.exe", "matching_strategy": "Equals" },
-    { "kind": "Class", "id": "OperationStatusWindow", "matching_strategy": "Equals" },
-    { "kind": "Class", "id": "#32770", "matching_strategy": "Equals" }
+    {
+      "kind": "Class",
+      "id": "#32770",
+      "matching_strategy": "Equals"
+    },
+    {
+      "kind": "Class",
+      "id": "OperationStatusWindow",
+      "matching_strategy": "Equals"
+    },
+    {
+      "kind": "Exe",
+      "id": "NFSHP2.exe",
+      "matching_strategy": "Equals"
+    },
+    {
+      "kind": "Exe",
+      "id": "Taskmgr.exe",
+      "matching_strategy": "Equals"
+    },
+    {
+      "kind": "Exe",
+      "id": "YASB.exe",
+      "matching_strategy": "Equals"
+    },
+    {
+      "kind": "Exe",
+      "id": "explorer.exe",
+      "matching_strategy": "Equals"
+    },
+    {
+      "kind": "Exe",
+      "id": "komorebi-bar.exe",
+      "matching_strategy": "Equals"
+    },
+    {
+      "kind": "Title",
+      "id": "Picture-in-Picture",
+      "matching_strategy": "Equals"
+    }
   ]
 }
-

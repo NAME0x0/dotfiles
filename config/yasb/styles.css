@@ -5,7 +5,7 @@
     --surface-hover: #2e2e30;      /* hover state */
     --text: #f0ede8;               /* off-white primary text */
     --subtext: #8e8c88;            /* muted labels */
-    --orange: #FC3D21;             /* NASA orange - active, critical */
+    --orange: #D71921;             /* NASA orange - active, critical */
     --green: #7A9E7A;              /* sage green - healthy */
     --amber: #D4A04A;              /* warm amber - warning */
     --border: #2a2a2c;             /* subtle borders */
@@ -468,7 +468,7 @@
     margin: 0;
 }
 .audio-visualizer-widget .audio-visualizer-canvas {
-    -qproperty-fillbrush: linear-gradient(to top, #D4A04A, #FC3D21);
+    -qproperty-fillbrush: linear-gradient(to top, #D4A04A, #D71921);
 }
 
 /* ===================== KOMOREBI LAYOUT ===================== */
@@ -893,9 +893,9 @@
 /* activity heatmap (Codex): space grey rising to orange */
 .codex-usage-menu .heatmap .weekday          { color: var(--subtext); font-size: 10px; }
 .codex-usage-menu .heatmap .cell             { background-color: var(--border); border-radius: 2px; }
-.codex-usage-menu .heatmap .cell.level-1     { background-color: rgba(252, 61, 33, 0.25); }
-.codex-usage-menu .heatmap .cell.level-2     { background-color: rgba(252, 61, 33, 0.45); }
-.codex-usage-menu .heatmap .cell.level-3     { background-color: rgba(252, 61, 33, 0.70); }
+.codex-usage-menu .heatmap .cell.level-1     { background-color: rgba(215, 25, 33, 0.25); }
+.codex-usage-menu .heatmap .cell.level-2     { background-color: rgba(215, 25, 33, 0.45); }
+.codex-usage-menu .heatmap .cell.level-3     { background-color: rgba(215, 25, 33, 0.70); }
 .codex-usage-menu .heatmap .cell.level-4     { background-color: var(--orange); }
 .codex-usage-menu .heatmap .cell.unavailable { background-color: transparent; }
 .codex-usage-menu .month-label               { color: var(--text); font-size: 11px; }

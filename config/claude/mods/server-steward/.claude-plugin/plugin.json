@@ -1,0 +1,5 @@
+{
+  "name": "server-steward",
+  "version": "0.1.0",
+  "description": "Tracks dev servers the session starts (port and PID), guards busy ports, stops them on /stop-servers and at session end"
+}

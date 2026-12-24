@@ -1,0 +1,5 @@
+{
+  "name": "push-guard",
+  "version": "0.1.0",
+  "description": "Blocks git commits and pushes that carry secrets or credential files, UTF-16 files included"
+}

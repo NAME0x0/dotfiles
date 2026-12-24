@@ -1,0 +1,20 @@
+set shell := ["bash", "-cu"]
+# On Windows a bare `bash` resolves to WSL (no node, no claude); use Git Bash.
+set windows-shell := ["C:/Program Files/Git/bin/bash.exe", "-cu"]
+
+# Validate, test and type-check every mod
+check:
+    scripts/check.sh
+
+test mod:
+    claude plugin test {{mod}}
+
+validate mod:
+    claude plugin validate {{mod}}
+
+typecheck mod:
+    TSC_ONLY=1 scripts/check.sh {{mod}}
+
+# Headless CLI smoke run (spends a little Haiku usage)
+e2e:
+    scripts/e2e.sh

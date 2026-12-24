@@ -32,6 +32,13 @@ temp/
 
 # Compiled at install time from config/yasb/island_toggle.cs - never committed
 island_toggle.exe
+island_label.exe
+
+# Per-app German letters list written by german_toggle.ahk - user state
+german_apps.txt
+
+# Personal art for the Claude mods - personal use only, never in this repo
+config/claude/mods/*/private/
 
 # YASB Notes widget data - lives in %LOCALAPPDATA%\YASB, never in the repo
 notes.json

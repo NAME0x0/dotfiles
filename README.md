@@ -43,7 +43,7 @@ That one command asks where to put the repo, then:
 
 | Step | What happens |
 |:--:|---|
-| 1 | Installs 9 packages with `winget` |
+| 1 | Installs 10 packages with `winget` |
 | 2 | Deploys every config to the path its app expects |
 | 3 | Resolves `__USERPROFILE__` placeholders for your account |
 | 4 | Imports 11 Windhawk mods and their settings |
@@ -69,7 +69,7 @@ Re-running is safe — the installer and the launcher are both idempotent.
 | Flag | Effect |
 |---|---|
 | `-InstallRoot <path>` | Where to keep the repo |
-| `-Components komorebi,yasb,…` | Install a subset. Valid: `komorebi` `yasb` `autohotkey` `rainmeter` `windhawk` `terminal` `powershell` `flowlauncher` `autostart` |
+| `-Components komorebi,yasb,…` | Install a subset. Valid: `komorebi` `yasb` `autohotkey` `rainmeter` `windhawk` `terminal` `powershell` `flowlauncher` `autostart` `claude` `liquid` |
 | `-SkipPackages` | Deploy configs without touching winget |
 | `-SkipWizard` | Don't run the wizard afterwards |
 | `-NonInteractive` | Take every default, never prompt |
@@ -91,8 +91,8 @@ Re-running is safe — the installer and the launcher are both idempotent.
 <img src="docs/assets/bar.png" width="100%" alt="The YASB status bar: workspace indicators, pinned app launchers, clock, wifi, volume, battery and power menu." />
 
 YASB, 40px, `JetBrainsMono NF`, adaptive style. Workspace pills on the left track komorebi live over a named pipe.
-Labels sit in `"QUOTATION MARKS"` — Off-White × Space Grey × NASA Orange, one accent (`#FC3D21`)
-carried across every surface.
+Labels sit in `"QUOTATION MARKS"` — Off-White × Space Grey × LIQUID red, one accent (`#D71921`)
+carried across every surface, the komorebi border and the terminal included.
 
 Left to right:
 
@@ -104,13 +104,56 @@ Left to right:
 | Window switcher | Also on <kbd>Alt</kbd> <kbd>E</kbd>; arrows + Enter, Delete closes the window |
 | Island (center) | Clock pill that expands into a panel: weather, system graphs, now playing, active task, pomodoro, and real DND / focus / theater / scroll-focus toggles. An audio visualizer joins it while sound plays |
 | Notes | Quick scratch notes, stored in `%LOCALAPPDATA%\YASB\notes.json` (outside the repo and OneDrive) |
-| Claude / Codex usage | Orange icon opens the full breakdown; the name label expands on click to the 5-hour window and its reset, and hovering shows both windows, token totals and API status. Needs Claude Code / Codex CLI signed in |
+| Claude / Codex usage | Red icon opens the full breakdown; the name label expands on click to the 5-hour window and its reset, and hovering shows both windows, token totals and API status. Needs Claude Code / Codex CLI signed in |
 | Wifi, volume, battery | — |
 | Control center | DND, mute, mic, snip, theme, volume / mic / brightness sliders, power plan |
 
 The island is one resident PowerShell/WPF process (`island_popup.ps1`) that stays hidden between
 clicks; the bar talks to it through `island_toggle.exe`, a tiny launcher compiled from
 `island_toggle.cs` at install time. Opening the panel takes about 50 ms, where starting it fresh took 4 s.
+The bar's 2-second polls use `island_label.exe`, a console build of the same source. The windowed build
+made Windows show the busy pointer on every poll.
+
+---
+
+## The LIQUID terminal
+
+Windows Terminal's Command Prompt profile shows dark water drawn as a grid of dots, behind the text.
+A pixel shader draws it. The water stands still at rest and moves only while something works, so an
+idle terminal draws no extra frames.
+
+| Part | What it does | Source |
+|---|---|---|
+| Shader + scheme | A WT fragment puts `liquid.hlsl` and the `LIQUID` colour scheme on the Command Prompt profile. WT's `settings.json` does not change. | `config/claude/mods/liquid/terminal/` |
+| Intro | A new interactive cmd tab plays a short show: a red dot grows into a 4D torus, winfetch facts type in, then the picture dissolves into the water. Any key skips it. `set LIQUID_INTRO=off` turns it off. | `config/liquid/intro/` |
+| liquid-pulse | One background watcher per login, with no window. It moves the water while a cmd command runs, and while codex, agy or grok works. | `config/claude/mods/liquid/terminal/pulse/` |
+| Claude Code | The `liquid` mod moves the water during a Claude Code turn. | `config/claude/mods/liquid/` |
+| Agent hooks | The installer adds liquid-pulse hooks for codex (`~/.codex/hooks.json`), agy (`~/.gemini/config/hooks.json`) and grok (`~/.grok/hooks/liquid.json`), and sets grok's terminal theme. Hooks already there stay. | `lib/liquid.mjs` |
+
+```powershell
+.\install.ps1 -Components claude,liquid -SkipPackages
+```
+
+Then restart Windows Terminal and open Command Prompt.
+
+- **Node.js** runs the mods' build, the intro and the settings edits. The installer gets it with winget. The mods load TypeScript files directly (tested with Node 25).
+- **MSVC** compiles liquid-pulse: Visual Studio Build Tools with "Desktop development with C++". Without it, the installer skips liquid-pulse and the rest still works.
+- **Codex** asks you to trust new hooks once: run `/hooks` inside codex. **Grok** runs user hooks only in folders that you trust.
+- **cmd AutoRun** (`HKCU\Software\Microsoft\Command Processor`) starts the intro. The installer adds one `call` and keeps what is already there. The intro exits at once for `cmd /c` and `cmd /k`, so scripts and tools do not see it.
+
+The design is in the [liquid mod README](config/claude/mods/liquid/README.md) (section "Terminal") and the
+[terminal design doc](config/claude/mods/liquid/docs/2026-12-11-liquid-terminal-design.md).
+
+## Claude Code mods
+
+`config/claude/mods/` holds 13 function-hook mods for Claude Code: guards (secrets, CLI habits, config
+parsing), producers (usage pacing, dev servers, compactions, screenshots) and two Desktop Code-tab
+themes, `liquid` and `olympus`. [Its README](config/claude/mods/README.md) lists each one. The themes
+build their public art only.
+
+`.\install.ps1 -Components claude` copies the mods to `~/.claude/mods` and adds them to
+`CLAUDE_CODE_PLUGIN_DIRS` in `~/.claude/settings.json`. It also installs the two-row status line
+(`statusline-command.sh`, needs Git Bash and jq). A status line that is already set stays.
 
 ---
 
@@ -189,12 +232,13 @@ schtasks /run /tn "Desktop WM Autostart"
 | **komorebi** | Tiling window manager | [LGUG2Z/komorebi](https://github.com/LGUG2Z/komorebi) · [docs](https://lgug2z.github.io/komorebi/) | `LGUG2Z.komorebi` |
 | **whkd** | Hotkey daemon driving komorebi | [LGUG2Z/whkd](https://github.com/LGUG2Z/whkd) | `LGUG2Z.whkd` |
 | **YASB** | Status bar | [amnweb/yasb](https://github.com/amnweb/yasb) | `AmN.yasb` |
-| **AutoHotkey v2** | Alt+Wheel focus, accent holds | [autohotkey.com](https://www.autohotkey.com/) | `AutoHotkey.AutoHotkey` |
+| **AutoHotkey v2** | Alt+Wheel focus, accent holds, per-app accent switch in Explorer's right-click menu | [autohotkey.com](https://www.autohotkey.com/) | `AutoHotkey.AutoHotkey` |
 | **Rainmeter** | Desktop widgets | [rainmeter.net](https://www.rainmeter.net/) | `Rainmeter.Rainmeter` |
 | **Windhawk** | Shell and taskbar mods | [windhawk.net](https://windhawk.net/) | `RamenSoftware.Windhawk` |
 | **Flow Launcher** | Application launcher | [flowlauncher.com](https://www.flowlauncher.com/) | `Flow-Launcher.Flow-Launcher` |
 | **Windows Terminal** | Terminal | [microsoft/terminal](https://github.com/microsoft/terminal) | `Microsoft.WindowsTerminal` |
 | **JetBrainsMono NF** | Font for bar and terminal | [nerdfonts.com](https://www.nerdfonts.com/) | `DEVCOM.JetBrainsMonoNerdFont` |
+| **Node.js** | Runs the Claude mods' build, the cmd intro and the settings edits | [nodejs.org](https://nodejs.org/) | `OpenJS.NodeJS` |
 
 <details>
 <summary><b>Where each config lands</b></summary>
@@ -206,7 +250,10 @@ schtasks /run /tn "Desktop WM Autostart"
 | `config/komorebi/komorebi.json` | `%USERPROFILE%\komorebi.json` |
 | `config/whkd/whkdrc` | `%USERPROFILE%\.config\whkdrc` |
 | `config/yasb/` | `%USERPROFILE%\.config\yasb\` |
-| `config/autohotkey/scroll_focus.ahk` | `%USERPROFILE%\.config\komorebi\` |
+| `config/autohotkey/` | `%USERPROFILE%\.config\komorebi\` |
+| `config/claude/mods/` | `%USERPROFILE%\.claude\mods\` |
+| `config/claude/statusline-command.sh` | `%USERPROFILE%\.claude\` |
+| `config/liquid/intro/` | `%USERPROFILE%\.config\liquid-intro\` |
 | `config/autostart/` | `%USERPROFILE%\.config\autostart\` |
 | `config/rainmeter/skins/` | `Documents\Rainmeter\Skins\` |
 | `config/rainmeter/Rainmeter.ini` | `%APPDATA%\Rainmeter\Rainmeter.ini` |

@@ -1,0 +1,5 @@
+{
+  "name": "cli-coach",
+  "version": "0.1.0",
+  "description": "Applies the CLAUDE.md CLI rules: rewrites safe recursive grep to rg and find to fd, and nudges once per habit otherwise"
+}

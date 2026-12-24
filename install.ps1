@@ -17,7 +17,9 @@
 .PARAMETER Components
     Subset to install. Default is all of them.
     Valid: komorebi, yasb, autohotkey, rainmeter, windhawk, terminal,
-           powershell, flowlauncher, autostart
+           powershell, flowlauncher, autostart, claude, liquid
+    claude = Claude Code mods + status line. liquid = the LIQUID terminal:
+    WT shader, cmd intro, liquid-pulse and agent hooks.
 
 .PARAMETER SkipPackages
     Deploy configs only. Assumes the apps are already installed.
@@ -40,9 +42,9 @@ param(
     [string]$InstallRoot,
 
     [ValidateSet('komorebi', 'yasb', 'autohotkey', 'rainmeter', 'windhawk',
-                 'terminal', 'powershell', 'flowlauncher', 'autostart')]
+                 'terminal', 'powershell', 'flowlauncher', 'autostart', 'claude', 'liquid')]
     [string[]]$Components = @('komorebi', 'yasb', 'autohotkey', 'rainmeter', 'windhawk',
-                              'terminal', 'powershell', 'flowlauncher', 'autostart'),
+                              'terminal', 'powershell', 'flowlauncher', 'autostart', 'claude', 'liquid'),
 
     [switch]$SkipPackages,
     [switch]$NonInteractive,
@@ -101,12 +103,18 @@ if (-not $PSScriptRoot) {
 
 $RepoRoot = if ($InstallRoot) { $InstallRoot } else { $PSScriptRoot }
 . (Join-Path $RepoRoot 'lib\common.ps1')
+. (Join-Path $RepoRoot 'lib\liquid.ps1')
 
 if ($NonInteractive) { $SkipWizard = $true }
 
 $ConfigRoot = Join-Path $RepoRoot 'config'
 $Documents  = [Environment]::GetFolderPath('MyDocuments')   # honours OneDrive redirection
 $DotConfig  = Join-Path $env:USERPROFILE '.config'
+$ClaudeMods = Join-Path $env:USERPROFILE '.claude\mods'
+
+# Only these components need the desktop stopped and started again.
+$DesktopParts   = @('komorebi', 'yasb', 'autohotkey', 'rainmeter', 'autostart')
+$TouchesDesktop = @($Components | Where-Object { $DesktopParts -contains $_ }).Count -gt 0
 
 Write-Banner 'komorebi + YASB desktop installer' "repo: $RepoRoot"
 
@@ -134,6 +142,8 @@ $PackageMap = @{
     windhawk     = @( @{ Id = 'RamenSoftware.Windhawk';      Label = 'Windhawk' } )
     terminal     = @( @{ Id = 'Microsoft.WindowsTerminal';   Label = 'Windows Terminal' } )
     flowlauncher = @( @{ Id = 'Flow-Launcher.Flow-Launcher'; Label = 'Flow Launcher' } )
+    claude       = @( @{ Id = 'OpenJS.NodeJS';               Label = 'Node.js' } )
+    liquid       = @( @{ Id = 'OpenJS.NodeJS';               Label = 'Node.js' } )
 }
 
 if (-not $SkipPackages) {
@@ -154,8 +164,10 @@ $env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' +
 
 # ----------------------------------------------------------------- configs ---
 
-Write-Step 'Stopping running desktop processes'
-Stop-DesktopProcesses
+if ($TouchesDesktop) {
+    Write-Step 'Stopping running desktop processes'
+    Stop-DesktopProcesses
+}
 
 if ($Components -contains 'komorebi') {
     Write-Step 'komorebi + whkd'
@@ -197,9 +209,14 @@ if ($Components -contains 'yasb') {
 }
 
 if ($Components -contains 'autohotkey') {
-    Write-Step 'AutoHotkey (scroll_focus)'
-    Install-ConfigFile -Source (Join-Path $ConfigRoot 'autohotkey\scroll_focus.ahk') `
-                       -Destination (Join-Path $DotConfig 'komorebi\scroll_focus.ahk') | Out-Null
+    Write-Step 'AutoHotkey (scroll_focus + per-app German letters menu)'
+    foreach ($file in @('scroll_focus.ahk', 'german_toggle.ahk', 'install_german_menu.ps1')) {
+        Install-ConfigFile -Source (Join-Path $ConfigRoot "autohotkey\$file") `
+                           -Destination (Join-Path $DotConfig "komorebi\$file") | Out-Null
+    }
+    # Per-user Explorer entries (HKCU, no admin): "German letters: turn OFF / ON for this app".
+    & (Join-Path $DotConfig 'komorebi\install_german_menu.ps1')
+    Write-Ok 'Explorer menu entries for german_toggle.ahk'
 }
 
 if ($Components -contains 'terminal') {
@@ -311,6 +328,76 @@ if ($Components -contains 'windhawk') {
     }
 }
 
+if ($Components -contains 'claude') {
+    Write-Step 'Claude Code mods + status line'
+    $modsSource = Join-Path $ConfigRoot 'claude\mods'
+    $modNames = @(Get-ChildItem -Path $modsSource -Directory |
+                  Where-Object { Test-Path (Join-Path $_.FullName '.claude-plugin\plugin.json') } |
+                  ForEach-Object { $_.Name })
+
+    # A git checkout there is someone's working copy of the mods: never copy over it.
+    $deployMods = -not (Test-Path (Join-Path $ClaudeMods '.git'))
+    if ($deployMods) {
+        foreach ($name in $modNames + 'scripts') {
+            Install-ConfigTree -Source (Join-Path $modsSource $name) -Destination (Join-Path $ClaudeMods $name) | Out-Null
+        }
+        foreach ($file in @('README.md', 'justfile', '.gitignore')) {
+            Install-ConfigFile -Source (Join-Path $modsSource $file) -Destination (Join-Path $ClaudeMods $file) -NoBackup | Out-Null
+        }
+    } else {
+        Write-Warn "$ClaudeMods is a git checkout - its files are left alone, the mods are only registered"
+    }
+
+    Install-ConfigFile -Source (Join-Path $ConfigRoot 'claude\statusline-command.sh') `
+                       -Destination (Join-Path $env:USERPROFILE '.claude\statusline-command.sh') | Out-Null
+
+    if (Test-Command 'node') {
+        # liquid and olympus build their pictures from source; a copy has none until this runs.
+        if ($deployMods) {
+            foreach ($name in @('liquid', 'olympus')) {
+                Push-Location (Join-Path $ClaudeMods $name)
+                try { Invoke-LiquidNode -Arguments @('tools\compose.mjs') } finally { Pop-Location }
+            }
+        }
+        Invoke-LiquidNode -Arguments (@((Join-Path $RepoRoot 'lib\liquid.mjs'), 'mods', $ClaudeMods) + $modNames)
+        Invoke-LiquidNode -Arguments @((Join-Path $RepoRoot 'lib\liquid.mjs'), 'statusline',
+                                       (Join-Path $env:USERPROFILE '.claude\statusline-command.sh'))
+        Write-Info 'the status line needs Git Bash and jq; keep only one of /liquid and /olympus on'
+    } else {
+        Write-Warn 'Node.js not found - install it, then re-run: .\install.ps1 -Components claude -SkipPackages'
+    }
+}
+
+if ($Components -contains 'liquid') {
+    Write-Step 'LIQUID terminal (WT shader, cmd intro, liquid-pulse, agent hooks)'
+    $liquidMod = Join-Path $ClaudeMods 'liquid'
+    if (-not (Test-Path (Join-Path $liquidMod 'terminal\liquid.hlsl'))) {
+        Install-ConfigTree -Source (Join-Path $ConfigRoot 'claude\mods\liquid') -Destination $liquidMod | Out-Null
+    }
+
+    if (Test-Command 'node') {
+        # A WT fragment: it puts the shader and the LIQUID scheme on the Command Prompt
+        # profile. WT's settings.json is not edited.
+        Invoke-LiquidNode -Arguments @((Join-Path $liquidMod 'tools\terminal.mjs'), 'install')
+
+        foreach ($file in @('intro.mjs', 'autorun.cmd')) {
+            Install-ConfigFile -Source (Join-Path $ConfigRoot "liquid\intro\$file") `
+                               -Destination (Join-Path $DotConfig "liquid-intro\$file") | Out-Null
+        }
+        Set-CmdAutoRun -Script (Join-Path $DotConfig 'liquid-intro\autorun.cmd')
+
+        $pulseDir = Join-Path $liquidMod 'terminal\pulse'
+        if (Build-LiquidPulse -PulseDir $pulseDir) {
+            Invoke-LiquidNode -Arguments @((Join-Path $RepoRoot 'lib\liquid.mjs'), 'hooks',
+                                           (Join-Path $pulseDir 'liquid-pulse.exe'))
+        }
+        Invoke-LiquidNode -Arguments @((Join-Path $RepoRoot 'lib\liquid.mjs'), 'grok-theme')
+        Write-Info 'restart Windows Terminal, then open Command Prompt; LIQUID_INTRO=off skips the intro'
+    } else {
+        Write-Warn 'Node.js not found - install it, then re-run: .\install.ps1 -Components liquid -SkipPackages'
+    }
+}
+
 # ------------------------------------------------------------ placeholders ---
 # The repo carries __USERPROFILE__ / __USERPROFILE__ instead of a real user
 # path so it is portable and leaks no username. Resolve them in what we deployed.
@@ -387,13 +474,15 @@ if ($Components -contains 'autostart') {
 
 # ------------------------------------------------------------------ finish ---
 
-Write-Step 'Starting the desktop'
-$launcher = Join-Path $DotConfig 'autostart\start-desktop.vbs'
-if (Test-Path $launcher) {
-    & "$env:SystemRoot\System32\wscript.exe" $launcher
-    Write-Ok 'launched'
-} else {
-    Write-Warn 'autostart launcher not installed - start komorebi manually with: komorebic start --whkd'
+if ($TouchesDesktop) {
+    Write-Step 'Starting the desktop'
+    $launcher = Join-Path $DotConfig 'autostart\start-desktop.vbs'
+    if (Test-Path $launcher) {
+        & "$env:SystemRoot\System32\wscript.exe" $launcher
+        Write-Ok 'launched'
+    } else {
+        Write-Warn 'autostart launcher not installed - start komorebi manually with: komorebic start --whkd'
+    }
 }
 
 if (-not $SkipWizard) {

@@ -1,0 +1,35 @@
+{
+  "profiles": [
+    {
+      "updates": "{0caa0dad-35be-5f56-a8ff-afceeeaa6101}",
+      "padding": "0",
+      "colorScheme": "LIQUID",
+      "experimental.pixelShaderPath": "${SHADER}"
+    }
+  ],
+  "schemes": [
+    {
+      "name": "LIQUID",
+      "background": "#0A0A0B",
+      "foreground": "#D9D9D9",
+      "cursorColor": "#D9D9D9",
+      "selectionBackground": "#333333",
+      "black": "#1A1A1B",
+      "red": "#D71921",
+      "green": "#5FAF6F",
+      "yellow": "#C8A85A",
+      "blue": "#6A8FC0",
+      "purple": "#9A7FC0",
+      "cyan": "#5FA8A8",
+      "white": "#BDBDBD",
+      "brightBlack": "#5A5A5A",
+      "brightRed": "#FF4A52",
+      "brightGreen": "#7FCF8F",
+      "brightYellow": "#E0C07A",
+      "brightBlue": "#8AAFE0",
+      "brightPurple": "#BA9FE0",
+      "brightCyan": "#7FC8C8",
+      "brightWhite": "#EDEDED"
+    }
+  ]
+}

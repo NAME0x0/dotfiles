@@ -1,0 +1,11 @@
+# The personal copy's art (quoted label, crosshair marks): personal use only.
+private/
+# Built by tools/compose.mjs from tools/scene.template.ts, hooks/layout.ts and private/art.json.
+hooks/scene.ts
+hooks/scene.svg.ts
+# Built by terminal/bench/build.cmd.
+terminal/bench/*.exe
+terminal/bench/*.obj
+# Built by terminal/pulse/build.cmd.
+terminal/pulse/*.exe
+terminal/pulse/*.obj

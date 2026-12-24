@@ -1,0 +1,5 @@
+__pycache__/
+# Clawd (Anthropic artwork, personal use only).
+private/
+# Built by tools/compose.mjs; it holds Clawd.
+hooks/scene.svg.ts

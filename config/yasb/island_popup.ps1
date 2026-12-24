@@ -393,7 +393,7 @@ function Get-Histogram($pct) {
 }
 
 function Get-StatColor($pct) {
-    if ($pct -ge 90) { '#FC3D21' } elseif ($pct -ge 50) { '#D4A04A' } else { '#7A9E7A' }
+    if ($pct -ge 90) { '#D71921' } elseif ($pct -ge 50) { '#D4A04A' } else { '#7A9E7A' }
 }
 
 function Get-Pomodoro {
@@ -709,7 +709,7 @@ $row = 1
 $col = $firstDow - 1
 for ($d = 1; $d -le $daysInMonth; $d++) {
     if ($d -eq $today) {
-        $calCells += "<Border Grid.Row=`"$row`" Grid.Column=`"$col`" Background=`"#FC3D21`" CornerRadius=`"6`" Margin=`"2`" Width=`"24`" Height=`"22`"><TextBlock Text=`"$d`" Foreground=`"#1c1c1e`" FontFamily=`"JetBrainsMono NF`" FontSize=`"11`" FontWeight=`"Bold`" HorizontalAlignment=`"Center`" VerticalAlignment=`"Center`"/></Border>"
+        $calCells += "<Border Grid.Row=`"$row`" Grid.Column=`"$col`" Background=`"#D71921`" CornerRadius=`"6`" Margin=`"2`" Width=`"24`" Height=`"22`"><TextBlock Text=`"$d`" Foreground=`"#1c1c1e`" FontFamily=`"JetBrainsMono NF`" FontSize=`"11`" FontWeight=`"Bold`" HorizontalAlignment=`"Center`" VerticalAlignment=`"Center`"/></Border>"
     } else {
         $calCells += "<TextBlock Grid.Row=`"$row`" Grid.Column=`"$col`" Text=`"$d`" Foreground=`"#c7c4bf`" FontFamily=`"JetBrainsMono NF`" FontSize=`"11`" HorizontalAlignment=`"Center`" VerticalAlignment=`"Center`" Margin=`"0,4,0,4`"/>"
     }
@@ -767,7 +767,7 @@ for ($d = 1; $d -le $daysInMonth; $d++) {
                 <TextBlock x:Name="HeaderDateTime" DockPanel.Dock="Right"
                            Foreground="#c7c4bf" FontFamily="JetBrainsMono NF" FontSize="10"
                            FontWeight="Medium" VerticalAlignment="Center"/>
-                <TextBlock Text="&quot;DYNAMIC ISLAND&quot;" Foreground="#FC3D21"
+                <TextBlock Text="&quot;DYNAMIC ISLAND&quot;" Foreground="#D71921"
                            FontFamily="JetBrainsMono NF" FontSize="11" FontWeight="Bold"
                            VerticalAlignment="Center" Margin="0,0,18,0"/>
             </DockPanel>
@@ -784,7 +784,7 @@ for ($d = 1; $d -le $daysInMonth; $d++) {
 
                 <Border Grid.Column="0" Background="#242426" CornerRadius="10" Padding="14,12,14,12">
                     <StackPanel>
-                        <TextBlock Text="&quot;WEATHER&quot;" Foreground="#FC3D21"
+                        <TextBlock Text="&quot;WEATHER&quot;" Foreground="#D71921"
                                    FontFamily="JetBrainsMono NF" FontSize="9" FontWeight="Bold"
                                    Margin="0,0,0,6"/>
                         <DockPanel>
@@ -807,11 +807,11 @@ for ($d = 1; $d -le $daysInMonth; $d++) {
 
                 <Border Grid.Column="2" Background="#242426" CornerRadius="10" Padding="14,12,14,12">
                     <StackPanel>
-                        <TextBlock Text="&quot;MODE&quot;" Foreground="#FC3D21"
+                        <TextBlock Text="&quot;MODE&quot;" Foreground="#D71921"
                                    FontFamily="JetBrainsMono NF" FontSize="9" FontWeight="Bold"
                                    Margin="0,0,0,6"/>
                         <DockPanel>
-                            <Ellipse Width="9" Height="9" Fill="#FC3D21" VerticalAlignment="Center"
+                            <Ellipse Width="9" Height="9" Fill="#D71921" VerticalAlignment="Center"
                                      Margin="0,0,8,0"/>
                             <TextBlock x:Name="ModeLabel" Foreground="#f0ede8" FontFamily="JetBrainsMono NF"
                                        FontSize="16" FontWeight="Bold" VerticalAlignment="Center"/>
@@ -823,7 +823,7 @@ for ($d = 1; $d -le $daysInMonth; $d++) {
 
                 <Border Grid.Column="4" Background="#242426" CornerRadius="10" Padding="14,12,14,12">
                     <StackPanel>
-                        <TextBlock Text="&quot;WEEK&quot;" Foreground="#FC3D21"
+                        <TextBlock Text="&quot;WEEK&quot;" Foreground="#D71921"
                                    FontFamily="JetBrainsMono NF" FontSize="9" FontWeight="Bold"
                                    Margin="0,0,0,6"/>
                         <TextBlock x:Name="WeekLabel" Foreground="#f0ede8" FontFamily="JetBrainsMono NF"
@@ -838,7 +838,7 @@ for ($d = 1; $d -le $daysInMonth; $d++) {
             <Border Background="#242426" CornerRadius="10" Padding="14,12,14,14" Margin="0,0,0,14">
                 <StackPanel>
                     <DockPanel Margin="0,0,0,10">
-                        <TextBlock Text="&quot;CALENDAR&quot;" Foreground="#FC3D21"
+                        <TextBlock Text="&quot;CALENDAR&quot;" Foreground="#D71921"
                                    FontFamily="JetBrainsMono NF" FontSize="9" FontWeight="Bold"/>
                         <TextBlock Text="$($now.ToString('MMMM yyyy').ToUpper())" Foreground="#c7c4bf"
                                    FontFamily="JetBrainsMono NF" FontSize="10" FontWeight="Medium"
@@ -864,7 +864,7 @@ for ($d = 1; $d -le $daysInMonth; $d++) {
             <!-- SYSTEM PULSE -->
             <Border Background="#242426" CornerRadius="10" Padding="14,12,14,12" Margin="0,0,0,14">
                 <StackPanel>
-                    <TextBlock Text="&quot;SYSTEM PULSE&quot;" Foreground="#FC3D21"
+                    <TextBlock Text="&quot;SYSTEM PULSE&quot;" Foreground="#D71921"
                                FontFamily="JetBrainsMono NF" FontSize="9" FontWeight="Bold"
                                Margin="0,0,0,8"/>
                     <Grid>
@@ -929,11 +929,11 @@ for ($d = 1; $d -le $daysInMonth; $d++) {
             <Border Background="#242426" CornerRadius="10" Padding="14,12,14,12" Margin="0,0,0,14">
                 <DockPanel>
                     <TextBlock Text="$([char]0xf001)" DockPanel.Dock="Left"
-                               Foreground="#FC3D21" FontFamily="JetBrainsMono NF" FontSize="22"
+                               Foreground="#D71921" FontFamily="JetBrainsMono NF" FontSize="22"
                                VerticalAlignment="Center" Margin="0,0,14,0"/>
                     <StackPanel>
                         <DockPanel>
-                            <TextBlock Text="&quot;NOW PLAYING&quot;" Foreground="#FC3D21"
+                            <TextBlock Text="&quot;NOW PLAYING&quot;" Foreground="#D71921"
                                        FontFamily="JetBrainsMono NF" FontSize="9" FontWeight="Bold"/>
                             <TextBlock x:Name="NowSrc" Foreground="#58564f"
                                        FontFamily="JetBrainsMono NF" FontSize="9"
@@ -950,7 +950,7 @@ for ($d = 1; $d -le $daysInMonth; $d++) {
             <Border Background="#242426" CornerRadius="10" Padding="14,12,14,12" Margin="0,0,0,14">
                 <StackPanel>
                     <DockPanel Margin="0,0,0,4">
-                        <TextBlock Text="&quot;ACTIVE TASK&quot;" Foreground="#FC3D21"
+                        <TextBlock Text="&quot;ACTIVE TASK&quot;" Foreground="#D71921"
                                    FontFamily="JetBrainsMono NF" FontSize="9" FontWeight="Bold"/>
                         <TextBlock x:Name="ActPid" Foreground="#58564f"
                                    FontFamily="JetBrainsMono NF" FontSize="9"
@@ -976,7 +976,7 @@ for ($d = 1; $d -le $daysInMonth; $d++) {
 
                 <Border Grid.Column="0" Background="#242426" CornerRadius="10" Padding="14,12,14,12">
                     <StackPanel>
-                        <TextBlock Text="&quot;POMODORO&quot;" Foreground="#FC3D21"
+                        <TextBlock Text="&quot;POMODORO&quot;" Foreground="#D71921"
                                    FontFamily="JetBrainsMono NF" FontSize="9" FontWeight="Bold"
                                    Margin="0,0,0,8"/>
                         <DockPanel>
@@ -996,7 +996,7 @@ for ($d = 1; $d -le $daysInMonth; $d++) {
 
                 <Border Grid.Column="2" Background="#242426" CornerRadius="10" Padding="14,12,14,12">
                     <StackPanel>
-                        <TextBlock Text="&quot;TOGGLES&quot;" Foreground="#FC3D21"
+                        <TextBlock Text="&quot;TOGGLES&quot;" Foreground="#D71921"
                                    FontFamily="JetBrainsMono NF" FontSize="9" FontWeight="Bold"
                                    Margin="0,0,0,8"/>
                         <WrapPanel>
@@ -1073,7 +1073,7 @@ function Update-Clock {
     Set-ToggleLook 'TogFocus' $pm.active   # stays right when STOP is used or the timer runs out
     if ($pm.active) {
         $el.PomoBtnText.Text = 'STOP'
-        $el.PomoBtn.Background = [System.Windows.Media.BrushConverter]::new().ConvertFromString('#FC3D21')
+        $el.PomoBtn.Background = [System.Windows.Media.BrushConverter]::new().ConvertFromString('#D71921')
     } else {
         $el.PomoBtnText.Text = 'START'
         $el.PomoBtn.Background = [System.Windows.Media.BrushConverter]::new().ConvertFromString('#7A9E7A')
@@ -1183,7 +1183,7 @@ function Save-Toggles {
 }
 
 $brushConv  = [System.Windows.Media.BrushConverter]::new()
-$togOnBg    = $brushConv.ConvertFromString('#FC3D21'); $togOnFg  = $brushConv.ConvertFromString('#1c1c1e')
+$togOnBg    = $brushConv.ConvertFromString('#D71921'); $togOnFg  = $brushConv.ConvertFromString('#1c1c1e')
 $togOffBg   = $brushConv.ConvertFromString('#1c1c1e'); $togOffFg = $brushConv.ConvertFromString('#c7c4bf')
 function Set-ToggleLook([string]$name, [bool]$on) {
     $el[$name].Background       = if ($on) { $togOnBg } else { $togOffBg }

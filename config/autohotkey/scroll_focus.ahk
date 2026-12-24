@@ -18,6 +18,12 @@
 ;  Accents go dormant while a blocklisted window is focused (games), and wake
 ;  up the moment focus moves elsewhere. The script itself never stops.
 ;
+;  Per-app switch: right-click an .exe or shortcut in Explorer (Show more
+;  options on Windows 11) -> "German letters: turn OFF / ON for this app".
+;  That writes german_apps.txt next to this file (see german_toggle.ahk); the
+;  list is re-read within two seconds, no restart needed. It overrides the
+;  built-in rules below in both directions.
+;
 ;  Hotkeys:  Alt+Wheel          focus left/right
 ;            Alt+Shift+Wheel    move window left/right
 ;            Ctrl+Alt+U         accents on/off
@@ -43,7 +49,10 @@ TOAST_MS := 1200       ; how long the status tooltips stay up (ms)
 BLOCK_PATHS := [
     "\steamapps\common\",
     "\Epic Games\",
-    "\Ubisoft Game Launcher\games\"
+    "\Ubisoft Game Launcher\games\",
+    "\EpicGames\",
+    "\Rockstar Games\",
+    "\Ported_Games\"
 ]
 
 ; Extra executables to ignore regardless of where they live.
@@ -52,7 +61,12 @@ BLOCK_PATHS := [
 BLOCK_EXES := [
     "Trackmania.exe",
     "TmForever.exe",
-    "RobloxPlayerBeta.exe"
+    "RobloxPlayerBeta.exe",
+    "GTA5.exe",
+    "GTA5_Enhanced.exe",
+    "PlayGTAV.exe",
+    "CombatMaster.exe",
+    "CoDRtV.exe"
 ]
 
 ; Checked FIRST — these stay active even if a rule above would block them.
@@ -63,6 +77,10 @@ ALLOW_EXES := [
     "ui32.exe",
     "ui64.exe"
 ]
+
+; Per-app list written by german_toggle.ahk (right-click menu). Read by
+; ReloadUserList below.
+USER_LIST := A_ScriptDir "\german_apps.txt"
 
 ; ----------------------------- CHARACTER MAP --------------------------------
 ; Chr() codes instead of literal characters, so the file survives being saved
@@ -97,6 +115,15 @@ g_enabled   := true
 g_heldKey   := ""       ; accent key currently physically down
 g_armed     := false    ; a conversion is still pending for g_heldKey
 g_startHwnd := 0        ; window that was active when the key went down
+
+g_userBlock := Map()    ; exe names the user turned off (case-insensitive)
+g_userAllow := Map()    ; exe names the user turned on, beats every built-in rule
+g_userStamp := ""       ; modified time + size of USER_LIST at the last read
+g_blockCacheHwnd   := 0 ; IsBlockedWindow's cache; ReloadUserList clears it
+g_blockCacheResult := false
+
+ReloadUserList()
+SetTimer ReloadUserList, 2000
 
 ; Alt+Wheel focus scrolling, switched from the island panel's SCROLL FOCUS button.
 ; Only the four wheel hotkeys follow it; German accents are unaffected.
@@ -245,40 +272,86 @@ ShiftedCase() {
 ; ----------------------------- WINDOW BLOCKLIST -----------------------------
 
 ; Called on every accent keypress, so the result is cached per window handle.
+; The cache lives in globals so ReloadUserList can drop it when the list changes.
 IsBlockedWindow() {
     global BLOCK_PATHS, BLOCK_EXES, ALLOW_EXES
-    static cachedHwnd := 0
-    static cachedResult := false
+    global g_userBlock, g_userAllow, g_blockCacheHwnd, g_blockCacheResult
 
     hwnd := WinExist("A")
     if (!hwnd)
         return false
-    if (hwnd = cachedHwnd)
-        return cachedResult
+    if (hwnd = g_blockCacheHwnd)
+        return g_blockCacheResult
 
-    cachedHwnd := hwnd
-    cachedResult := false
-
+    ; Not cached until the lookup succeeds: a game window that is still
+    ; starting can fail here, and caching that failure would leave the hwnd
+    ; "not blocked" for its whole lifetime. A failed lookup retries next key.
     try {
         exe  := WinGetProcessName("ahk_id " hwnd)
         path := WinGetProcessPath("ahk_id " hwnd)
     } catch {
-        return cachedResult    ; elevated or protected window: leave it enabled
+        return false    ; elevated or protected window: leave it enabled
     }
+
+    g_blockCacheHwnd := hwnd
+    g_blockCacheResult := false
+
+    if (g_userAllow.Has(exe))
+        return g_blockCacheResult
+    if (g_userBlock.Has(exe))
+        return g_blockCacheResult := true
 
     for allowed in ALLOW_EXES {
         if (exe = allowed)
-            return cachedResult
+            return g_blockCacheResult
     }
     for blocked in BLOCK_EXES {
         if (exe = blocked)
-            return cachedResult := true
+            return g_blockCacheResult := true
     }
     for fragment in BLOCK_PATHS {
         if (InStr(path, fragment))
-            return cachedResult := true
+            return g_blockCacheResult := true
     }
-    return cachedResult
+    return g_blockCacheResult
+}
+
+; Reads USER_LIST ("block Name.exe" / "allow Name.exe", one per line) when the
+; file changed. Runs on a timer. A half-written file is skipped and retried.
+ReloadUserList() {
+    global USER_LIST, g_userBlock, g_userAllow, g_userStamp, g_blockCacheHwnd
+
+    stamp := ""
+    if FileExist(USER_LIST)
+        stamp := FileGetTime(USER_LIST) "|" FileGetSize(USER_LIST)
+    if (stamp = g_userStamp)
+        return
+
+    block := Map()
+    allow := Map()
+    block.CaseSense := false
+    allow.CaseSense := false
+    if (stamp != "") {
+        try {
+            text := FileRead(USER_LIST, "UTF-8")
+        } catch {
+            return
+        }
+        for line in StrSplit(text, "`n", "`r") {
+            parts := StrSplit(Trim(line), " ", , 2)
+            if (parts.Length != 2)
+                continue
+            if (parts[1] = "block")
+                block[Trim(parts[2])] := true
+            else if (parts[1] = "allow")
+                allow[Trim(parts[2])] := true
+        }
+    }
+
+    g_userBlock := block
+    g_userAllow := allow
+    g_userStamp := stamp
+    g_blockCacheHwnd := 0
 }
 
 ; ----------------------------- TOAST ----------------------------------------

@@ -1,0 +1,5 @@
+{
+  "name": "compaction-counter",
+  "version": "0.1.0",
+  "description": "Counts compactions per session; at 4, nudges to persist state and start fresh"
+}

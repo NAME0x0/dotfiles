@@ -1,0 +1,5 @@
+{
+  "name": "quirk-guard",
+  "version": "0.1.0",
+  "description": "Blocks pkill and backslash heredocs in Git Bash; keeps gstack browse state out of git repos"
+}

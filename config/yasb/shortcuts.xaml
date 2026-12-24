@@ -28,7 +28,7 @@
                 <!-- COLUMN 1: KOMOREBI CORE -->
                 <StackPanel Grid.Column="0">
 
-                    <TextBlock Text="FOCUS" Foreground="#FC3D21"
+                    <TextBlock Text="FOCUS" Foreground="#D71921"
                                FontFamily="JetBrainsMono NF" FontSize="10"
                                FontWeight="Bold" Margin="0,0,0,6"/>
                     <DockPanel Margin="0,0,0,3">
@@ -38,7 +38,7 @@
                                    FontFamily="JetBrainsMono NF" FontSize="10"/>
                     </DockPanel>
 
-                    <TextBlock Text="MOVE WINDOW" Foreground="#FC3D21"
+                    <TextBlock Text="MOVE WINDOW" Foreground="#D71921"
                                FontFamily="JetBrainsMono NF" FontSize="10"
                                FontWeight="Bold" Margin="0,12,0,6"/>
                     <DockPanel Margin="0,0,0,3">
@@ -48,7 +48,7 @@
                                    FontFamily="JetBrainsMono NF" FontSize="10"/>
                     </DockPanel>
 
-                    <TextBlock Text="WORKSPACE" Foreground="#FC3D21"
+                    <TextBlock Text="WORKSPACE" Foreground="#D71921"
                                FontFamily="JetBrainsMono NF" FontSize="10"
                                FontWeight="Bold" Margin="0,12,0,6"/>
                     <DockPanel Margin="0,0,0,3">
@@ -70,7 +70,7 @@
                                    FontFamily="JetBrainsMono NF" FontSize="10"/>
                     </DockPanel>
 
-                    <TextBlock Text="RESIZE" Foreground="#FC3D21"
+                    <TextBlock Text="RESIZE" Foreground="#D71921"
                                FontFamily="JetBrainsMono NF" FontSize="10"
                                FontWeight="Bold" Margin="0,12,0,6"/>
                     <DockPanel Margin="0,0,0,3">
@@ -91,7 +91,7 @@
                 <!-- COLUMN 2: KOMOREBI LAYOUT + SCROLL -->
                 <StackPanel Grid.Column="2">
 
-                    <TextBlock Text="LAYOUT" Foreground="#FC3D21"
+                    <TextBlock Text="LAYOUT" Foreground="#D71921"
                                FontFamily="JetBrainsMono NF" FontSize="10"
                                FontWeight="Bold" Margin="0,0,0,6"/>
                     <DockPanel Margin="0,0,0,3">
@@ -107,7 +107,7 @@
                                    FontFamily="JetBrainsMono NF" FontSize="10"/>
                     </DockPanel>
 
-                    <TextBlock Text="TOGGLE" Foreground="#FC3D21"
+                    <TextBlock Text="TOGGLE" Foreground="#D71921"
                                FontFamily="JetBrainsMono NF" FontSize="10"
                                FontWeight="Bold" Margin="0,12,0,6"/>
                     <DockPanel Margin="0,0,0,3">
@@ -129,7 +129,7 @@
                                    FontFamily="JetBrainsMono NF" FontSize="10"/>
                     </DockPanel>
 
-                    <TextBlock Text="WINDOW" Foreground="#FC3D21"
+                    <TextBlock Text="WINDOW" Foreground="#D71921"
                                FontFamily="JetBrainsMono NF" FontSize="10"
                                FontWeight="Bold" Margin="0,12,0,6"/>
                     <DockPanel Margin="0,0,0,3">
@@ -151,7 +151,7 @@
                                    FontFamily="JetBrainsMono NF" FontSize="10"/>
                     </DockPanel>
 
-                    <TextBlock Text="SCROLL FOCUS" Foreground="#FC3D21"
+                    <TextBlock Text="SCROLL FOCUS" Foreground="#D71921"
                                FontFamily="JetBrainsMono NF" FontSize="10"
                                FontWeight="Bold" Margin="0,12,0,6"/>
                     <DockPanel Margin="0,0,0,3">
@@ -178,7 +178,7 @@
                 <!-- COLUMN 3: STACKING + NEOVIM -->
                 <StackPanel Grid.Column="4">
 
-                    <TextBlock Text="STACK" Foreground="#FC3D21"
+                    <TextBlock Text="STACK" Foreground="#D71921"
                                FontFamily="JetBrainsMono NF" FontSize="10"
                                FontWeight="Bold" Margin="0,0,0,6"/>
                     <DockPanel Margin="0,0,0,3">
@@ -206,7 +206,7 @@
                                    FontFamily="JetBrainsMono NF" FontSize="10"/>
                     </DockPanel>
 
-                    <TextBlock Text="NEOVIM" Foreground="#FC3D21"
+                    <TextBlock Text="NEOVIM" Foreground="#D71921"
                                FontFamily="JetBrainsMono NF" FontSize="10"
                                FontWeight="Bold" Margin="0,16,0,6"/>
                     <DockPanel Margin="0,0,0,3">

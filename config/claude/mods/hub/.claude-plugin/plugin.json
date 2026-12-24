@@ -1,0 +1,6 @@
+{
+  "name": "hub",
+  "version": "0.1.0",
+  "description": "Hub for mods: reads their tiles, shows a band above the prompt and a /hub panel, plus recent projects",
+  "types": "./types/index.d.ts"
+}

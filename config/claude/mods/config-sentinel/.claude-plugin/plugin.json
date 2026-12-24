@@ -1,0 +1,5 @@
+{
+  "name": "config-sentinel",
+  "version": "0.1.0",
+  "description": "Parses JSON/YAML/TOML/PowerShell files right after each edit and backs up configs outside git before changing them"
+}

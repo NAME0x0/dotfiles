@@ -1,0 +1,9 @@
+# Runtime state and caches written by mods and the statusline
+.state/
+.cache/
+# Laid by the engine on every load; regenerated, never edited
+**/.claude-plugin/types/
+node_modules/
+*.log
+# Plan-execution workspace (superpowers ledgers, briefs)
+.superpowers/

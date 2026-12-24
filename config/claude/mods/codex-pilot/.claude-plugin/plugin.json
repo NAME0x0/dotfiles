@@ -1,0 +1,5 @@
+{
+  "name": "codex-pilot",
+  "version": "0.1.0",
+  "description": "Codex workflow: asks for the fable-gpt split only on implementation prompts, remembers the Codex model and effort per project, counts delegations, checks the CLI and login at session start"
+}

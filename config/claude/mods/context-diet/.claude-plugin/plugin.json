@@ -1,0 +1,5 @@
+{
+  "name": "context-diet",
+  "version": "0.1.0",
+  "description": "Saves context: shrinks big screenshots before Read and blocks re-reading files unchanged since they were read"
+}

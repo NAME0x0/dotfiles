@@ -1,0 +1,5 @@
+{
+  "name": "temp-janitor",
+  "version": "0.1.0",
+  "description": "Keeps gstack screenshots out of %TEMP% and deletes the session's temp/ screenshots when it ends"
+}

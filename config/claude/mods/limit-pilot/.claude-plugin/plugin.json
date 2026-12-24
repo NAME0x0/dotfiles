@@ -1,0 +1,5 @@
+{
+  "name": "limit-pilot",
+  "version": "0.1.0",
+  "description": "Paces work against the 5h/7d usage limits: warns early, projects time to cap, and winds work down before the cutoff"
+}
