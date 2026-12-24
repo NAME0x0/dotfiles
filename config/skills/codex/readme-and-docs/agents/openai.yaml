@@ -1,0 +1,4 @@
+interface:
+  display_name: "README and Docs"
+  short_description: "Create and refresh README and project docs"
+  default_prompt: "Use $readme-and-docs to update repository docs with accurate setup, usage, and development commands based on the current codebase."

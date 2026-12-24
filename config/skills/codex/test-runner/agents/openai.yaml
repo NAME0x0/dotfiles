@@ -1,0 +1,4 @@
+interface:
+  display_name: "Test Runner"
+  short_description: "Run targeted tests and triage failures fast"
+  default_prompt: "Use $test-runner to choose and run the smallest relevant tests for these changes, then triage any failures."

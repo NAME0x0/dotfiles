@@ -1,0 +1,4 @@
+interface:
+  display_name: "Refactor Suggester"
+  short_description: "Propose low-risk refactors with validation steps"
+  default_prompt: "Use $refactor-suggester to identify code smells here and propose low-risk refactor steps with validation checkpoints."

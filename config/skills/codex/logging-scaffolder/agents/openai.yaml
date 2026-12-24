@@ -1,0 +1,4 @@
+interface:
+  display_name: "Logging Scaffolder"
+  short_description: "Add structured logging and error context"
+  default_prompt: "Use $logging-scaffolder to add structured logging and error context for this workflow while matching existing patterns."

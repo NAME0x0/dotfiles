@@ -1,0 +1,4 @@
+interface:
+  display_name: "Accessibility Auditor"
+  short_description: "Audit UI code for WCAG and a11y fixes"
+  default_prompt: "Use $accessibility-auditor to audit this UI or PR for WCAG issues and propose code-level fixes for semantics, labels, focus, and keyboard access."

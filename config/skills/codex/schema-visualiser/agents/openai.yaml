@@ -1,0 +1,4 @@
+interface:
+  display_name: "Schema Visualizer"
+  short_description: "Generate Mermaid diagrams from code and schemas"
+  default_prompt: "Use $schema-visualiser to generate a Mermaid ERD or architecture diagram from these schemas, models, or source files."

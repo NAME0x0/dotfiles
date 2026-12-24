@@ -1,0 +1,4 @@
+interface:
+  display_name: "Repo from Idea"
+  short_description: "Bootstrap a new repo from a project idea"
+  default_prompt: "Use $repo-from-idea to bootstrap a minimal runnable repository from this idea, including core files and verification commands."

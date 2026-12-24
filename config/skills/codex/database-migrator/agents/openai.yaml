@@ -1,0 +1,4 @@
+interface:
+  display_name: "Database Migrator"
+  short_description: "Create safe schema migrations with rollback notes"
+  default_prompt: "Use $database-migrator to create or review a safe migration for these schema changes, including rollback and rollout notes."

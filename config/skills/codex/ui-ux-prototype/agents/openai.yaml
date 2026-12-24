@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI/UX Prototype"
+  short_description: "Prototype UI screens/components with a11y"
+  default_prompt: "Use $ui-ux-prototype to build a project-native UI prototype for this flow with accessible interactions and responsive states."

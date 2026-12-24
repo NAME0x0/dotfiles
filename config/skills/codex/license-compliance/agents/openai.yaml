@@ -1,0 +1,4 @@
+interface:
+  display_name: "License Compliance"
+  short_description: "Audit dependency licenses and notices"
+  default_prompt: "Use $license-compliance to audit dependency licenses, flag risky terms, and draft notices or review items for release."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dependency Audit"
+  short_description: "Audit dependencies for CVEs and safe upgrades"
+  default_prompt: "Use $dependency-audit to audit dependencies for vulnerabilities, stale packages, and safe upgrade batches."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bug Reproducer"
+  short_description: "Build minimal repros and failing regression tests"
+  default_prompt: "Use $bug-reproducer to isolate this error or flaky failure into a minimal reproducible case or failing regression test."

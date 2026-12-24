@@ -1,0 +1,4 @@
+interface:
+  display_name: "Free/Public API Prototype"
+  short_description: "Research free APIs and build prototype adapters"
+  default_prompt: "Use $free-api-prototype to compare free/public APIs for this feature and implement a minimal prototype adapter with setup notes."

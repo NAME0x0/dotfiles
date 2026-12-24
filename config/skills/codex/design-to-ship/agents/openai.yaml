@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design to Ship"
+  short_description: "Take an idea from brief to shippable build"
+  default_prompt: "Use $design-to-ship to scope this product, sequence the implementation, and leave a clear shipping path."

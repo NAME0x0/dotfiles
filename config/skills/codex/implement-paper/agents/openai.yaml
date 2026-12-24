@@ -1,0 +1,4 @@
+interface:
+  display_name: "Implement Paper/Spec"
+  short_description: "Turn papers/specs into implementation plans"
+  default_prompt: "Use $implement-paper to turn this paper or spec into a phased implementation plan, starter code, and validation checkpoints."

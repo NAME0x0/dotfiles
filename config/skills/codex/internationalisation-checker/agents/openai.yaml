@@ -1,0 +1,4 @@
+interface:
+  display_name: "i18n Checker"
+  short_description: "Find i18n gaps and hardcoded UI strings"
+  default_prompt: "Use $internationalisation-checker to find hardcoded user-facing strings and propose i18n-safe migrations and locale keys."

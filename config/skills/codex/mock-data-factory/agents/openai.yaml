@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mock Data Factory"
+  short_description: "Generate realistic fixtures and seed data"
+  default_prompt: "Use $mock-data-factory to generate realistic fixtures or seed data for these schemas with deterministic test-friendly values."

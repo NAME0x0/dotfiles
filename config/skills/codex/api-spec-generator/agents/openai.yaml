@@ -1,0 +1,4 @@
+interface:
+  display_name: "API/OpenAPI Spec Generator"
+  short_description: "Infer and generate OpenAPI specs from code"
+  default_prompt: "Use $api-spec-generator to infer or repair an OpenAPI spec from these routes, validators, and models, then validate the output."

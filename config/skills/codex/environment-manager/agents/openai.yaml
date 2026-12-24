@@ -1,0 +1,4 @@
+interface:
+  display_name: "Environment Manager"
+  short_description: "Audit env vars and sync env templates"
+  default_prompt: "Use $environment-manager to audit environment variable usage, update .env templates/docs, and identify config drift."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lint & Fix"
+  short_description: "Run lint/format tools and apply safe fixes"
+  default_prompt: "Use $lint-and-fix to run the repo's lint/format tools, apply safe autofixes, and summarize remaining issues."

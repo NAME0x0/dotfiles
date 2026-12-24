@@ -17,9 +17,13 @@
 .PARAMETER Components
     Subset to install. Default is all of them.
     Valid: komorebi, yasb, autohotkey, rainmeter, windhawk, terminal,
-           powershell, flowlauncher, autostart, claude, liquid
+           powershell, flowlauncher, autostart, claude, liquid, agents,
+           skills, upstream
     claude = Claude Code mods + status line. liquid = the LIQUID terminal:
-    WT shader, cmd intro, liquid-pulse and agent hooks.
+    WT shader, cmd intro, liquid-pulse and agent hooks. agents = CLAUDE.md
+    and AGENTS.md. skills = the repo's own skills for Claude Code and Codex.
+    upstream = third-party skills and plugins, fetched from their own repos;
+    it is not in the default set, so ask for it by name.
 
 .PARAMETER SkipPackages
     Deploy configs only. Assumes the apps are already installed.
@@ -42,9 +46,11 @@ param(
     [string]$InstallRoot,
 
     [ValidateSet('komorebi', 'yasb', 'autohotkey', 'rainmeter', 'windhawk',
-                 'terminal', 'powershell', 'flowlauncher', 'autostart', 'claude', 'liquid')]
+                 'terminal', 'powershell', 'flowlauncher', 'autostart', 'claude', 'liquid',
+                 'agents', 'skills', 'upstream')]
     [string[]]$Components = @('komorebi', 'yasb', 'autohotkey', 'rainmeter', 'windhawk',
-                              'terminal', 'powershell', 'flowlauncher', 'autostart', 'claude', 'liquid'),
+                              'terminal', 'powershell', 'flowlauncher', 'autostart', 'claude', 'liquid',
+                              'agents', 'skills'),
 
     [switch]$SkipPackages,
     [switch]$NonInteractive,
@@ -111,6 +117,7 @@ $ConfigRoot = Join-Path $RepoRoot 'config'
 $Documents  = [Environment]::GetFolderPath('MyDocuments')   # honours OneDrive redirection
 $DotConfig  = Join-Path $env:USERPROFILE '.config'
 $ClaudeMods = Join-Path $env:USERPROFILE '.claude\mods'
+$CodexHome  = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $env:USERPROFILE '.codex' }
 
 # Only these components need the desktop stopped and started again.
 $DesktopParts   = @('komorebi', 'yasb', 'autohotkey', 'rainmeter', 'autostart')
@@ -144,6 +151,11 @@ $PackageMap = @{
     flowlauncher = @( @{ Id = 'Flow-Launcher.Flow-Launcher'; Label = 'Flow Launcher' } )
     claude       = @( @{ Id = 'OpenJS.NodeJS';               Label = 'Node.js' } )
     liquid       = @( @{ Id = 'OpenJS.NodeJS';               Label = 'Node.js' } )
+    skills       = @( @{ Id = 'OpenJS.NodeJS';               Label = 'Node.js' } )
+    upstream     = @(
+        @{ Id = 'OpenJS.NodeJS'; Label = 'Node.js' }
+        @{ Id = 'Oven-sh.Bun';   Label = 'Bun (gstack setup)' }
+    )
 }
 
 if (-not $SkipPackages) {
@@ -395,6 +407,55 @@ if ($Components -contains 'liquid') {
         Write-Info 'restart Windows Terminal, then open Command Prompt; LIQUID_INTRO=off skips the intro'
     } else {
         Write-Warn 'Node.js not found - install it, then re-run: .\install.ps1 -Components liquid -SkipPackages'
+    }
+}
+
+if ($Components -contains 'agents') {
+    Write-Step 'Agent rules (CLAUDE.md for Claude Code, AGENTS.md for Codex)'
+    Install-ConfigFile -Source (Join-Path $ConfigRoot 'agents\CLAUDE.md') `
+                       -Destination (Join-Path $env:USERPROFILE '.claude\CLAUDE.md') | Out-Null
+    if (Test-Path $CodexHome) {
+        Install-ConfigFile -Source (Join-Path $ConfigRoot 'agents\AGENTS.md') `
+                           -Destination (Join-Path $CodexHome 'AGENTS.md') | Out-Null
+    } else {
+        Write-Info "Codex not found ($CodexHome) - AGENTS.md skipped"
+    }
+}
+
+if ($Components -contains 'skills') {
+    Write-Step 'Skills (own skills for Claude Code and Codex)'
+    if (Test-Command 'node') {
+        # Changed skills are backed up beside the skills folder, not in it: a copy in
+        # the folder would load as a second skill with the same name.
+        $skillsHelper = Join-Path $RepoRoot 'lib\skills.mjs'
+        Invoke-LiquidNode -Arguments @($skillsHelper, 'own', (Join-Path $ConfigRoot 'skills\claude'),
+                                       (Join-Path $env:USERPROFILE '.claude\skills'),
+                                       (Join-Path $env:USERPROFILE '.claude\skills-backup'))
+        if (Test-Path $CodexHome) {
+            Invoke-LiquidNode -Arguments @($skillsHelper, 'own', (Join-Path $ConfigRoot 'skills\codex'),
+                                           (Join-Path $CodexHome 'skills'), (Join-Path $CodexHome 'skills-backup'))
+        } else {
+            Write-Info "Codex not found ($CodexHome) - Codex skills skipped"
+        }
+        Write-Info 'third-party skills and plugins: .\install.ps1 -Components upstream -SkipPackages'
+    } else {
+        Write-Warn 'Node.js not found - install it, then re-run: .\install.ps1 -Components skills -SkipPackages'
+    }
+}
+
+if ($Components -contains 'upstream') {
+    Write-Step 'Third-party skills and plugins (from their own repos)'
+    if (Test-Command 'node') {
+        # Streamed, not collected like Invoke-LiquidNode: gstack's setup runs for minutes
+        # and its progress must show while it runs.
+        & {
+            $ErrorActionPreference = 'Continue'
+            & node (Join-Path $RepoRoot 'lib\skills.mjs') upstream (Join-Path $ConfigRoot 'skills\upstream.json') 2>&1 |
+                ForEach-Object { Write-Info "$_" }
+            if ($LASTEXITCODE -ne 0) { Write-Err "skills.mjs upstream failed (exit $LASTEXITCODE)" }
+        }
+    } else {
+        Write-Warn 'Node.js not found - install it, then re-run: .\install.ps1 -Components upstream -SkipPackages'
     }
 }
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Secrets Guardian"
+  short_description: "Scan for secrets and add prevention checks"
+  default_prompt: "Use $secrets-guardian to scan this repo for hardcoded secrets, redact findings, and add prevention checks."

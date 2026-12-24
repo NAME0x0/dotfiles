@@ -7,6 +7,9 @@ Rainmeter fills the desktop, Windhawk patches the shell.
 
 One command installs it. A wizard sizes it to your screen. It survives an Explorer crash.
 
+It also sets up the AI coding agents: Claude Code mods, the LIQUID terminal, agent rules and skills
+for Claude Code and Codex.
+
 <img src="docs/assets/showcase.svg" width="100%" alt="Animated tour: window tiling and focus movement, the one-command installer, autostart recovering from an Explorer crash, and the full stack." />
 
 ![Windows 11](https://img.shields.io/badge/Windows-11-0078D4?style=flat-square&logo=windows11&logoColor=white)
@@ -44,7 +47,7 @@ That one command asks where to put the repo, then:
 | Step | What happens |
 |:--:|---|
 | 1 | Installs 10 packages with `winget` |
-| 2 | Deploys every config to the path its app expects |
+| 2 | Deploys every config to the path its app expects, plus the agent rules and skills |
 | 3 | Resolves `__USERPROFILE__` placeholders for your account |
 | 4 | Imports 11 Windhawk mods and their settings |
 | 5 | Registers the crash-resilient autostart task |
@@ -69,7 +72,7 @@ Re-running is safe — the installer and the launcher are both idempotent.
 | Flag | Effect |
 |---|---|
 | `-InstallRoot <path>` | Where to keep the repo |
-| `-Components komorebi,yasb,…` | Install a subset. Valid: `komorebi` `yasb` `autohotkey` `rainmeter` `windhawk` `terminal` `powershell` `flowlauncher` `autostart` `claude` `liquid` |
+| `-Components komorebi,yasb,…` | Install a subset. Valid: `komorebi` `yasb` `autohotkey` `rainmeter` `windhawk` `terminal` `powershell` `flowlauncher` `autostart` `claude` `liquid` `agents` `skills` `upstream`. All but `upstream` are the default. |
 | `-SkipPackages` | Deploy configs without touching winget |
 | `-SkipWizard` | Don't run the wizard afterwards |
 | `-NonInteractive` | Take every default, never prompt |
@@ -155,6 +158,26 @@ build their public art only.
 `CLAUDE_CODE_PLUGIN_DIRS` in `~/.claude/settings.json`. It also installs the two-row status line
 (`statusline-command.sh`, needs Git Bash and jq). A status line that is already set stays.
 
+## Agent rules and skills
+
+| Part | What | Repo path |
+|---|---|---|
+| Agent rules | `CLAUDE.md` for Claude Code and `AGENTS.md` for Codex: how to work, how to answer (answer first, risk last, claims labelled verified / inferred / assumed), STE100 writing, workflows and the fast CLI tools to prefer. | `config/agents/` |
+| Own skills | 36 skills for Claude Code and 34 Codex versions: audits, scaffolds, CI, Docker, migrations, docs, debugging, `script-mode`, `sfx-generator` and more. | `config/skills/` |
+| Third-party | 22 skills, gstack and 3 Claude Code plugins, as a list with sources and licences. Nothing of theirs is copied here. | `config/skills/upstream.json` |
+
+```powershell
+.\install.ps1 -Components agents,skills -SkipPackages   # rules + own skills
+.\install.ps1 -Components upstream -SkipPackages        # third-party, from each source repo
+```
+
+`agents` replaces `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`; the old files become `.bak-<timestamp>`.
+`skills` backs up a changed skill to `~/.claude/skills-backup/` first. `upstream` is not in the default set,
+because it runs third-party installers: the [skills CLI](https://github.com/vercel-labs/skills) through
+`npx`, gstack's `setup` and `claude plugin install`. It skips what is already installed. The rules name
+some of these skills and tools; when one is missing, the agent does the step the plain way.
+The [skills README](config/skills/README.md) lists every skill and its source.
+
 ---
 
 ## Keybindings
@@ -238,7 +261,8 @@ schtasks /run /tn "Desktop WM Autostart"
 | **Flow Launcher** | Application launcher | [flowlauncher.com](https://www.flowlauncher.com/) | `Flow-Launcher.Flow-Launcher` |
 | **Windows Terminal** | Terminal | [microsoft/terminal](https://github.com/microsoft/terminal) | `Microsoft.WindowsTerminal` |
 | **JetBrainsMono NF** | Font for bar and terminal | [nerdfonts.com](https://www.nerdfonts.com/) | `DEVCOM.JetBrainsMonoNerdFont` |
-| **Node.js** | Runs the Claude mods' build, the cmd intro and the settings edits | [nodejs.org](https://nodejs.org/) | `OpenJS.NodeJS` |
+| **Node.js** | Runs the Claude mods' build, the cmd intro, the settings edits and the skills installer | [nodejs.org](https://nodejs.org/) | `OpenJS.NodeJS` |
+| **Bun** | Runs gstack's setup (`upstream` only) | [bun.sh](https://bun.sh/) | `Oven-sh.Bun` |
 
 <details>
 <summary><b>Where each config lands</b></summary>
@@ -254,6 +278,10 @@ schtasks /run /tn "Desktop WM Autostart"
 | `config/claude/mods/` | `%USERPROFILE%\.claude\mods\` |
 | `config/claude/statusline-command.sh` | `%USERPROFILE%\.claude\` |
 | `config/liquid/intro/` | `%USERPROFILE%\.config\liquid-intro\` |
+| `config/agents/CLAUDE.md` | `%USERPROFILE%\.claude\` |
+| `config/agents/AGENTS.md` | `%USERPROFILE%\.codex\` |
+| `config/skills/claude/` | `%USERPROFILE%\.claude\skills\` |
+| `config/skills/codex/` | `%USERPROFILE%\.codex\skills\` |
 | `config/autostart/` | `%USERPROFILE%\.config\autostart\` |
 | `config/rainmeter/skins/` | `Documents\Rainmeter\Skins\` |
 | `config/rainmeter/Rainmeter.ini` | `%APPDATA%\Rainmeter\Rainmeter.ini` |
@@ -335,6 +363,8 @@ configs in your profile, not the repo — so your answers survive `git pull` plu
 | Bar widgets | `%USERPROFILE%\.config\yasb\config.yaml` |
 | Bar styling | `%USERPROFILE%\.config\yasb\styles.css` — CSS variables at the top |
 | Gaps, borders, animation | `%USERPROFILE%\komorebi.json` |
+| Agent rules | `%USERPROFILE%\.claude\CLAUDE.md` and `%USERPROFILE%\.codex\AGENTS.md` — they are the author's working rules, so read them first |
+| Third-party skills to install | `config/skills/upstream.json` in the repo, then `.\install.ps1 -Components upstream -SkipPackages` |
 
 ```powershell
 komorebic check                            # validate config
@@ -426,3 +456,6 @@ unmodified, and modified versions must not be redistributed.
 
 Scripts and configuration in this repo are MIT — see [LICENSE](LICENSE). That covers my work only,
 not the bundled skins or the wallpapers, which keep their own terms.
+
+Third-party agent skills and plugins are not bundled: `config/skills/upstream.json` only names them,
+and the installer fetches each one from its own repo under its own licence.

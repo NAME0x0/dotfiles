@@ -1,0 +1,4 @@
+interface:
+  display_name: "Changelog Automator"
+  short_description: "Draft changelogs and release notes from git history"
+  default_prompt: "Use $changelog-automator to draft a changelog entry and release notes from the requested git range and suggest a version bump."

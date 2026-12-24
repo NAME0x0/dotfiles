@@ -1,0 +1,4 @@
+interface:
+  display_name: "CI/CD Generator"
+  short_description: "Generate CI/CD workflows for the project stack"
+  default_prompt: "Use $ci-generator to generate or update CI/CD workflows for this repository's build, test, lint, and deployment steps."

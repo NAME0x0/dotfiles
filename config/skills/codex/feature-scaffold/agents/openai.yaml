@@ -1,0 +1,4 @@
+interface:
+  display_name: "Feature Scaffold"
+  short_description: "Scaffold new features using local conventions"
+  default_prompt: "Use $feature-scaffold to scaffold this feature using local project patterns and wire the required integration points."

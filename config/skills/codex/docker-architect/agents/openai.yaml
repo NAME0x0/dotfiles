@@ -1,0 +1,4 @@
+interface:
+  display_name: "Docker Architect"
+  short_description: "Design Dockerfiles and Compose configs"
+  default_prompt: "Use $docker-architect to design or optimize Dockerfile and Compose configs for this service's build and runtime workflow."

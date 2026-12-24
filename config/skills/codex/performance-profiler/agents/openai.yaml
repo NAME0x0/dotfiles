@@ -1,0 +1,4 @@
+interface:
+  display_name: "Performance Profiler"
+  short_description: "Profile bottlenecks and prioritize optimizations"
+  default_prompt: "Use $performance-profiler to profile this slow path, identify bottlenecks, and propose or apply measured optimizations."

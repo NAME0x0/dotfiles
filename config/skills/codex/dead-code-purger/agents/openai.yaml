@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dead Code Purger"
+  short_description: "Find and remove unused code safely"
+  default_prompt: "Use $dead-code-purger to find low-risk unused code in this scope and remove it with focused validation checks."

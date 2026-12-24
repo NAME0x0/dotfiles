@@ -1,0 +1,45 @@
+{
+  "_comment": "Third-party skills and plugins. Not copied into this repo: install.ps1 -Components upstream fetches each one from its own source. agents = where the author uses it.",
+  "skills": [
+    { "name": "agent-browser",           "source": "vercel-labs/agent-browser",           "license": "Apache-2.0", "agents": ["claude-code"] },
+    { "name": "avoiding-unsafe-rust",    "source": "google/rust-skills",                  "license": "Apache-2.0", "agents": ["claude-code"] },
+    { "name": "unsafe-rust-review",      "source": "google/rust-skills",                  "license": "Apache-2.0", "agents": ["claude-code"] },
+    { "name": "find-skills",             "source": "vercel-labs/skills",                  "license": "MIT",        "agents": ["claude-code"] },
+    { "name": "gemini-api-dev",          "source": "google-gemini/gemini-skills",         "license": "Apache-2.0", "agents": ["claude-code"] },
+    { "name": "karpathy-guidelines",     "source": "multica-ai/andrej-karpathy-skills",   "license": "none stated", "agents": ["claude-code", "codex"] },
+    { "name": "llm-evaluation",          "source": "wshobson/agents",                     "license": "MIT",        "agents": ["claude-code", "codex"] },
+    { "name": "tailwind-design-system",  "source": "wshobson/agents",                     "license": "MIT",        "agents": ["claude-code", "codex"] },
+    { "name": "logo-generator",          "source": "op7418/logo-generator-skill",         "license": "none stated", "agents": ["claude-code", "codex"] },
+    { "name": "react-spring-physics",    "source": "freshtechbro/claudedesignskills",     "license": "MIT",        "agents": ["claude-code", "codex"] },
+    { "name": "rust-best-practices",     "source": "apollographql/skills",                "license": "MIT",        "agents": ["claude-code", "codex"] },
+    { "name": "microsoft-foundry",       "source": "microsoft/azure-skills",              "license": "MIT",        "agents": ["codex"] },
+    { "name": "scrolltide-ai-studio",    "source": "scrolltide/ai-studio-skill",          "license": "none stated", "agents": ["claude-code"] },
+    { "name": "sprite-stacking",         "source": "danielwh2/sprite-stacking",           "license": "MIT",        "agents": ["claude-code"] },
+    { "name": "humanizer",               "source": "blader/humanizer",                    "license": "MIT",        "agents": ["claude-code", "codex"] },
+    { "name": "shadcn",                  "source": "shadcn-ui/ui",                        "license": "MIT",        "agents": ["claude-code", "codex"] },
+    { "name": "visualize",               "source": "Aaryan1524/Visualize",                "license": "MIT",        "agents": ["claude-code"] },
+    { "name": "antialgorithm",           "source": "mankidev/antialgorithm",              "license": "MIT",        "agents": ["claude-code"] },
+    { "name": "reverse-engineer-anything", "source": "morluto/rea",                       "license": "MIT",        "agents": ["claude-code"], "note": "needs the REA MCP server from the same repo" },
+    { "name": "awwwards",                "source": "juliobsz/skills",                     "license": "MIT",        "agents": ["claude-code", "codex"], "note": "the author runs a locally patched copy; this installs the stock one" },
+    { "name": "jury",                    "source": "juliobsz/skills",                     "license": "MIT",        "agents": ["claude-code", "codex"], "note": "the author runs a locally patched copy; this installs the stock one" },
+    { "name": "anatomy",                 "source": "wheresryan22/anatomy",                "license": "MIT",        "agents": ["claude-code"] }
+  ],
+  "gstack": {
+    "source": "garrytan/gstack",
+    "license": "MIT",
+    "agents": ["claude-code", "codex"],
+    "note": "browse + QA/design/review skill pack; setup needs bun and Git Bash"
+  },
+  "plugins": [
+    { "id": "caveman@caveman",                       "marketplace": "JuliusBrussee/caveman",              "license": "Apache-2.0", "why": "/caveman-commit in CLAUDE.md" },
+    { "id": "superpowers@claude-plugins-official",   "marketplace": "anthropics/claude-plugins-official", "license": "Apache-2.0", "why": "superpowers:systematic-debugging in CLAUDE.md" },
+    { "id": "codex@openai-codex",                    "marketplace": "openai/codex-plugin-cc",             "license": "Apache-2.0", "why": "/codex:rescue in the fable-gpt skill" }
+  ],
+  "codexCurated": {
+    "source": "openai/skills",
+    "how": "inside Codex, ask the built-in skill-installer skill to install them",
+    "names": ["figma", "figma-implement-design", "gh-address-comments", "gh-fix-ci", "jupyter-notebook", "linear",
+              "openai-docs", "pdf", "playwright", "render-deploy", "screenshot", "security-best-practices",
+              "security-ownership-map", "security-threat-model", "sentry", "speech", "transcribe", "yeet"]
+  }
+}
